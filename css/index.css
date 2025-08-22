@@ -1,0 +1,673 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+li {
+    list-style: none;
+}
+
+@font-face {
+    font-family: electronicFont;
+    src: url(../fonts/DS-DIGIT.TTF);
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-repeat: no-repeat;
+    background-color: #06164A;
+    background-size: cover;
+    /* 行高是字体1.15倍 */
+    line-height: 1.15;
+}
+
+header {
+    position: relative;
+    height: 1.25rem;
+    background: url(../img/head_bg.png) no-repeat top center;
+    background-size: 100% 100%;
+}
+
+header h1 {
+    font-size: 0.475rem;
+    color: #fff;
+    text-align: center;
+    line-height: 1rem;
+}
+
+header .showTime {
+    position: absolute;
+    top: 0;
+    right: 0.375rem;
+    line-height: 0.9375rem;
+    font-size: 0.25rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.mainbox {
+    min-width: 1024px;
+    max-width: 1920px;
+    padding: 0.125rem 0.125rem 0;
+    display: flex;
+}
+
+.mainbox .column {
+    flex: 3;
+}
+
+.mainbox .column:nth-child(2) {
+    flex: 5;
+    margin: 0 0.125rem 0.1875rem;
+    overflow: hidden;
+}
+
+.panel {
+    position: relative;
+    height: 3.875rem;
+    border: 1px solid rgba(25, 186, 139, 0.17);
+    background: rgba(255, 255, 255, 0.04) url(../images/line\(1\).png);
+    padding: 0 0.1875rem 0.5rem;
+    margin-bottom: 0.1875rem;
+}
+
+.panel::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #02a6b5;
+    border-left: 2px solid #02a6b5;
+    border-radius: 20%;
+}
+
+.panel::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #02a6b5;
+    border-right: 2px solid #02a6b5;
+    border-radius: 20%;
+}
+
+.panel .panel-footer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+}
+
+.panel .panel-footer::before {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-bottom: 2px solid #02a6b5;
+    border-left: 2px solid #02a6b5;
+    border-radius: 20%;
+}
+
+.panel .panel-footer::after {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-bottom: 2px solid #02a6b5;
+    border-right: 2px solid #02a6b5;
+    border-radius: 20%;
+}
+
+.panel h2 {
+    height: 0.6rem;
+    line-height: 0.6rem;
+    text-align: center;
+    color: #fff;
+    font-size: 0.25rem;
+    font-weight: 400;
+}
+
+.panel h2 a {
+    margin: 0 0.1875rem;
+    color: #fff;
+    text-decoration: underline;
+}
+
+.panel .chart {
+    height: 3rem;
+}
+
+/* 土壤监测面板特殊高度调整 */
+.panel.pie .soil-chart {
+    height: 2.6rem;
+}
+
+.no {
+    background: rgba(101, 132, 226, 0.1);
+    padding: 0.1875rem;
+}
+
+.no .no-hd {
+    position: relative;
+    border: 1px solid rgba(25, 186, 139, 0.17);
+}
+
+.no .no-hd::before {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 10px;
+    border-top: 2px solid #02a6b5;
+    border-left: 2px solid #02a6b5;
+    top: 0;
+    left: 0;
+}
+
+.no .no-hd::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 10px;
+    border-bottom: 2px solid #02a6b5;
+    border-right: 2px solid #02a6b5;
+    right: 0;
+    bottom: 0;
+}
+
+.no .no-hd ul {
+    display: flex;
+}
+
+.no .no-hd ul li {
+    position: relative;
+    flex: 1;
+    text-align: center;
+    height: 1rem;
+    line-height: 1rem;
+    font-size: 0.875rem;
+    color: #ffeb7b;
+    padding: 0.05rem 0;
+    font-family: electronicFont;
+    font-weight: bold;
+}
+
+.no .no-hd ul li:first-child::after {
+    content: "";
+    position: absolute;
+    height: 50%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.2);
+    right: 0;
+    top: 25%;
+}
+
+.no .no-bd ul {
+    display: flex;
+}
+
+.no .no-bd ul li {
+    flex: 1;
+    height: 0.5rem;
+    line-height: 0.5rem;
+    text-align: center;
+    font-size: 0.225rem;
+    color: rgba(255, 255, 255, 0.7);
+    padding-top: 0.125rem;
+}
+
+.map {
+    position: relative;
+    height: 10.125rem;
+}
+
+.map .chart {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    height: 10.125rem;
+    width: 100%;
+}
+
+.map .map1,
+.map .map2,
+.map .map3 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6.475rem;
+    height: 6.475rem;
+    background: url(../img/map.png) no-repeat;
+    background-size: 100% 100%;
+    opacity: 0.3;
+}
+
+.map .map2 {
+    width: 8.0375rem;
+    height: 8.0375rem;
+    background-image: url(../img/lbx.png);
+    opacity: 0.6;
+    animation: rotate 15s linear infinite;
+    z-index: 2;
+}
+
+.map .map3 {
+    width: 7.075rem;
+    height: 7.075rem;
+    background-image: url(../img/jt.png);
+    animation: rotate1 10s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes rotate1 {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(-360deg);
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    html {
+        font-size: 42px !important;
+    }
+}
+
+@media screen and (min-width: 1920) {
+    html {
+        font-size: 80px !important;
+    }
+}
+
+/* 农田数据表格样式 */
+.farm-data-table {
+    height: calc(100% - 40px);
+    overflow: hidden;
+}
+
+.table-header {
+    display: flex;
+    background: rgba(0, 200, 200, 0.1);
+    border-bottom: 1px solid rgba(25, 186, 139, 0.3);
+    height: 35px;
+    align-items: center;
+}
+
+.table-header .col {
+    flex: 1;
+    text-align: center;
+    color: #4c9bfd;
+    font-size: 12px;
+    font-weight: bold;
+    border-right: 1px solid rgba(25, 186, 139, 0.2);
+}
+
+.table-header .col:last-child {
+    border-right: none;
+}
+
+.table-body {
+    height: calc(100% - 35px);
+    overflow-y: auto;
+}
+
+.table-row {
+    display: flex;
+    height: 30px;
+    align-items: center;
+    border-bottom: 1px solid rgba(25, 186, 139, 0.1);
+    transition: background-color 0.3s;
+}
+
+.table-row:hover {
+    background: rgba(0, 200, 200, 0.05);
+}
+
+.table-row .col {
+    flex: 1;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 11px;
+    padding: 5px;
+    border-right: 1px solid rgba(25, 186, 139, 0.1);
+}
+
+.table-row .col:last-child {
+    border-right: none;
+}
+
+/* 农田名称样式 */
+.farm-name {
+    color: #00f2f1 !important;
+    font-weight: bold;
+}
+
+/* 作物类型标签样式 */
+.crop-type {
+    padding: 2px 6px !important;
+    border-radius: 10px;
+    font-size: 10px !important;
+    font-weight: bold;
+}
+
+.crop-type.wheat {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+}
+
+.crop-type.corn {
+    background: rgba(255, 152, 0, 0.2);
+    color: #ff9800;
+}
+
+.crop-type.rice {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+}
+
+.crop-type.vegetable {
+    background: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+}
+
+.crop-type.fruit {
+    background: rgba(156, 39, 176, 0.2);
+    color: #9c27b0;
+}
+
+/* 面积数值样式 */
+.area {
+    color: #37a2da !important;
+    font-weight: bold;
+}
+
+/* 湿度状态样式 */
+.humidity.excellent {
+    color: #4caf50 !important;
+}
+
+.humidity.good {
+    color: #2196f3 !important;
+}
+
+.humidity.warning {
+    color: #ff9800 !important;
+}
+
+.humidity.danger {
+    color: #f44336 !important;
+}
+
+/* 状态样式 */
+.status.normal {
+    color: #4caf50 !important;
+}
+
+.status.warning {
+    color: #ff9800 !important;
+}
+
+.status.danger {
+    color: #f44336 !important;
+}
+
+/* 滚动条美化 */
+.table-body::-webkit-scrollbar {
+    width: 4px;
+}
+
+.table-body::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.table-body::-webkit-scrollbar-thumb {
+    background: rgba(25, 186, 139, 0.5);
+    border-radius: 2px;
+}
+
+.table-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(25, 186, 139, 0.8);
+}
+
+/* 智能决策分析表格样式 */
+.decision-table {
+    height: calc(100% - 55px);
+    overflow: hidden;
+}
+
+.decision-table .table-header {
+    display: flex;
+    background: rgba(0, 200, 200, 0.1);
+    border-bottom: 1px solid rgba(25, 186, 139, 0.3);
+    height: 28px;
+    align-items: center;
+}
+
+.decision-table .table-header .col {
+    flex: 1;
+    text-align: center;
+    color: #4c9bfd;
+    font-size: 11px;
+    font-weight: bold;
+    border-right: 1px solid rgba(25, 186, 139, 0.2);
+}
+
+.decision-table .table-header .col:last-child {
+    border-right: none;
+}
+
+.decision-table .table-body {
+    height: calc(100% - 28px);
+    overflow: visible;
+}
+
+.decision-table .table-row {
+    display: flex;
+    height: 26px;
+    align-items: center;
+    border-bottom: 1px solid rgba(25, 186, 139, 0.1);
+    transition: background-color 0.3s;
+}
+
+.decision-table .table-row:hover {
+    background: rgba(0, 200, 200, 0.05);
+}
+
+.decision-table .table-row .col {
+    flex: 1;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 10px;
+    padding: 3px;
+    border-right: 1px solid rgba(25, 186, 139, 0.1);
+    line-height: 1.2;
+}
+
+.decision-table .table-row .col:last-child {
+    border-right: none;
+}
+
+/* 分析项目名称样式 */
+.decision-table .item-name {
+    color: #00f2f1 !important;
+    font-weight: bold;
+    font-size: 9px !important;
+}
+
+/* 数值样式 */
+.decision-table .value {
+    color: #37a2da !important;
+    font-weight: bold;
+    font-size: 10px !important;
+}
+
+/* 单位样式 */
+.decision-table .unit {
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-size: 9px !important;
+}
+
+/* 状态样式 */
+.decision-table .status.good {
+    color: #4caf50 !important;
+    font-size: 9px !important;
+}
+
+.decision-table .status.normal {
+    color: #2196f3 !important;
+    font-size: 9px !important;
+}
+
+.decision-table .status.warning {
+    color: #ff9800 !important;
+    font-size: 9px !important;
+}
+
+.decision-table .status.danger {
+    color: #f44336 !important;
+    font-size: 9px !important;
+}
+
+/* 滚动条美化 */
+.decision-table .table-body::-webkit-scrollbar {
+    width: 4px;
+}
+
+.decision-table .table-body::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.decision-table .table-body::-webkit-scrollbar-thumb {
+    background: rgba(25, 186, 139, 0.5);
+    border-radius: 2px;
+}
+
+.decision-table .table-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(25, 186, 139, 0.8);
+}
+
+/* 农田选择器样式 */
+.farm-selector {
+    margin-bottom: 15px;
+}
+
+.farm-tabs {
+    display: flex;
+    gap: 5px;
+    justify-content: space-between;
+}
+
+.farm-tab {
+    flex: 1;
+    padding: 6px 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(25, 186, 139, 0.3);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 3px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.farm-tab:hover {
+    background: rgba(25, 186, 139, 0.2);
+    color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(25, 186, 139, 0.5);
+}
+
+.farm-tab.active {
+    background: rgba(25, 186, 139, 0.3);
+    color: #00f2f1;
+    border-color: #00f2f1;
+    font-weight: bold;
+}
+
+/* 农田数据切换样式 */
+.farm-data {
+    display: none;
+}
+
+.farm-data.active {
+    display: block;
+}
+
+/* 优化按钮在小屏幕上的显示 */
+@media screen and (max-width: 1400px) {
+    .farm-tab {
+        font-size: 9px;
+        padding: 5px 6px;
+    }
+}
+
+/* 土壤监测选项卡样式 */
+.soil-selector {
+    margin-bottom: 10px;
+}
+
+.soil-tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.soil-tab {
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(25, 186, 139, 0.3);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.soil-tab:hover {
+    background: rgba(25, 186, 139, 0.2);
+    color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(25, 186, 139, 0.5);
+}
+
+.soil-tab.active {
+    background: rgba(25, 186, 139, 0.3);
+    color: #00f2f1;
+    border-color: #00f2f1;
+    font-weight: bold;
+}
+
+/* 土壤图表切换样式 */
+.soil-chart {
+    display: none;
+}
+
+.soil-chart.active {
+    display: block;
+}

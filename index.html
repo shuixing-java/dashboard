@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧农业数据可视化大屏</title>
+    <link rel="stylesheet" href="css/index.css">
+    <script src="js/myMap.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>智慧农业数据可视化大屏</h1>
+    </header>
+    <section class="mainbox">
+        <div class="column">
+            <div class="panel bar">
+                <h2>各农田综合数据统计</h2>
+                <div class="farm-data-table">
+                    <div class="table-header">
+                        <div class="col">农田名称</div>
+                        <div class="col">作物类型</div>
+                        <div class="col">面积(亩)</div>
+                        <div class="col">土壤湿度</div>
+                        <div class="col">状态</div>
+                    </div>
+                    <div class="table-body">
+                        <div class="table-row">
+                            <div class="col farm-name">小麦田1</div>
+                            <div class="col crop-type wheat">小麦</div>
+                            <div class="col area">50</div>
+                            <div class="col humidity good">65.5%</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col farm-name">玉米田1</div>
+                            <div class="col crop-type corn">玉米</div>
+                            <div class="col area">80</div>
+                            <div class="col humidity warning">58.3%</div>
+                            <div class="col status warning">预警</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col farm-name">水稻田1</div>
+                            <div class="col crop-type rice">水稻</div>
+                            <div class="col area">100</div>
+                            <div class="col humidity excellent">75.2%</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col farm-name">蔬菜大棚1</div>
+                            <div class="col crop-type vegetable">番茄</div>
+                            <div class="col area">5</div>
+                            <div class="col humidity warning">55.8%</div>
+                            <div class="col status warning">预警</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col farm-name">果树园1</div>
+                            <div class="col crop-type fruit">苹果</div>
+                            <div class="col area">30</div>
+                            <div class="col humidity good">68.7%</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel line">
+                <h2>作物诊断数据统计</h2>
+                <div class="chart"></div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel pie">
+                <h2>土壤监测指标分布</h2>
+                <!-- 土壤监测选项卡 -->
+                <div class="soil-selector">
+                    <div class="soil-tabs">
+                        <button class="soil-tab active" data-soil="monitoring">监测指标</button>
+                        <button class="soil-tab" data-soil="nutrients">氮磷钾含量</button>
+                    </div>
+                </div>
+                
+                <!-- 土壤监测指标分布图表 -->
+                <div class="chart soil-chart active" id="monitoring-chart"></div>
+                
+                <!-- 氮磷钾含量图表 -->
+                <div class="chart soil-chart" id="nutrients-chart"></div>
+                
+                <div class="panel-footer"></div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="no">
+                <div class="no-hd">
+                    <ul>
+                        <li>1286</li>
+                        <li>2847</li>
+                    </ul>
+                </div>
+                <div class="no-bd">
+                    <ul>
+                        <li>农田总面积(亩)</li>
+                        <li>数据记录数量(条)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="map">
+                <div class="chart"></div>
+                <div class="map1"></div>
+                <div class="map2"></div>
+                <div class="map3"></div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="panel bar1">
+                <h2>智能决策分析数据统计</h2>
+                <!-- 农田选择器 -->
+                <div class="farm-selector">
+                    <div class="farm-tabs">
+                        <button class="farm-tab active" data-farm="xiamai">小麦田1</button>
+                        <button class="farm-tab" data-farm="yumi">玉米田1</button>
+                        <button class="farm-tab" data-farm="shuidao">水稻田1</button>
+                        <button class="farm-tab" data-farm="shucai">蔬菜大棚1</button>
+                        <button class="farm-tab" data-farm="guoshu">果树园1</button>
+                    </div>
+                </div>
+                
+                <!-- 小麦田1数据 -->
+                <div class="decision-table farm-data active" id="xiamai-data">
+                    <div class="table-header">
+                        <div class="col">分析项目</div>
+                        <div class="col">数值</div>
+                        <div class="col">单位</div>
+                        <div class="col">状态</div>
+                    </div>
+                    <div class="table-body">
+                        <div class="table-row">
+                            <div class="col item-name">产量预测</div>
+                            <div class="col value">5.2</div>
+                            <div class="col unit">吨/公顷</div>
+                            <div class="col status good">良好</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">风险指数</div>
+                            <div class="col value">15.3</div>
+                            <div class="col unit">%</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">水分需求</div>
+                            <div class="col value">0.65</div>
+                            <div class="col unit">mm</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">氮肥需求</div>
+                            <div class="col value">0.22</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">磷肥需求</div>
+                            <div class="col value">0.16</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">钾肥需求</div>
+                            <div class="col value">0.28</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 玉米田1数据 -->
+                <div class="decision-table farm-data" id="yumi-data">
+                    <div class="table-header">
+                        <div class="col">分析项目</div>
+                        <div class="col">数值</div>
+                        <div class="col">单位</div>
+                        <div class="col">状态</div>
+                    </div>
+                    <div class="table-body">
+                        <div class="table-row">
+                            <div class="col item-name">产量预测</div>
+                            <div class="col value">7.8</div>
+                            <div class="col unit">吨/公顷</div>
+                            <div class="col status good">良好</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">风险指数</div>
+                            <div class="col value">28.7</div>
+                            <div class="col unit">%</div>
+                            <div class="col status warning">预警</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">水分需求</div>
+                            <div class="col value">0.85</div>
+                            <div class="col unit">mm</div>
+                            <div class="col status warning">预警</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">氮肥需求</div>
+                            <div class="col value">0.35</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">磷肥需求</div>
+                            <div class="col value">0.18</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">钾肥需求</div>
+                            <div class="col value">0.42</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 水稻田1数据 -->
+                <div class="decision-table farm-data" id="shuidao-data">
+                    <div class="table-header">
+                        <div class="col">分析项目</div>
+                        <div class="col">数值</div>
+                        <div class="col">单位</div>
+                        <div class="col">状态</div>
+                    </div>
+                    <div class="table-body">
+                        <div class="table-row">
+                            <div class="col item-name">产量预测</div>
+                            <div class="col value">9.1</div>
+                            <div class="col unit">吨/公顷</div>
+                            <div class="col status good">优秀</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">风险指数</div>
+                            <div class="col value">12.5</div>
+                            <div class="col unit">%</div>
+                            <div class="col status good">良好</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">水分需求</div>
+                            <div class="col value">1.25</div>
+                            <div class="col unit">mm</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">氮肥需求</div>
+                            <div class="col value">0.28</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">磷肥需求</div>
+                            <div class="col value">0.12</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">钾肥需求</div>
+                            <div class="col value">0.31</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 蔬菜大棚1数据 -->
+                <div class="decision-table farm-data" id="shucai-data">
+                    <div class="table-header">
+                        <div class="col">分析项目</div>
+                        <div class="col">数值</div>
+                        <div class="col">单位</div>
+                        <div class="col">状态</div>
+                    </div>
+                    <div class="table-body">
+                        <div class="table-row">
+                            <div class="col item-name">产量预测</div>
+                            <div class="col value">45.6</div>
+                            <div class="col unit">吨/公顷</div>
+                            <div class="col status good">良好</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">风险指数</div>
+                            <div class="col value">32.1</div>
+                            <div class="col unit">%</div>
+                            <div class="col status warning">预警</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">水分需求</div>
+                            <div class="col value">0.95</div>
+                            <div class="col unit">mm</div>
+                            <div class="col status warning">预警</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">氮肥需求</div>
+                            <div class="col value">0.45</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">磷肥需求</div>
+                            <div class="col value">0.23</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">钾肥需求</div>
+                            <div class="col value">0.52</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 果树园1数据 -->
+                <div class="decision-table farm-data" id="guoshu-data">
+                    <div class="table-header">
+                        <div class="col">分析项目</div>
+                        <div class="col">数值</div>
+                        <div class="col">单位</div>
+                        <div class="col">状态</div>
+                    </div>
+                    <div class="table-body">
+                        <div class="table-row">
+                            <div class="col item-name">产量预测</div>
+                            <div class="col value">18.3</div>
+                            <div class="col unit">吨/公顷</div>
+                            <div class="col status good">良好</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">风险指数</div>
+                            <div class="col value">19.8</div>
+                            <div class="col unit">%</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">水分需求</div>
+                            <div class="col value">0.78</div>
+                            <div class="col unit">mm</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">氮肥需求</div>
+                            <div class="col value">0.19</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">磷肥需求</div>
+                            <div class="col value">0.14</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="col item-name">钾肥需求</div>
+                            <div class="col value">0.37</div>
+                            <div class="col unit">kg/ha</div>
+                            <div class="col status normal">正常</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel line1">
+                <h2>智慧农事与农资管理</h2>
+                <div class="chart"></div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel pie1">
+                <h2>农田健康状态分布</h2>
+                <div class="chart"></div>
+                <div class="panel-footer"></div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/flexible.js"></script>
+    <script src="js/echarts.min.js"></script>
+    <script src="js/index.js"></script>
+    <script src="js/china.js"></script>
+    <script src="js/myMap.js"></script>
+
+
+</body>
+
+</html>
